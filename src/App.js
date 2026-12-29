@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { FiSearch } from 'react-icons/fi';
 import './App.css';
 import { Pokemon } from './components/Pokemon';
 import useFetch from './hooks/useFetch';
@@ -7,7 +8,20 @@ import Nav from './components/layout/Nav';
 function App() {
 
   const [pokemon, setPokemon] = useState("");
+  const [showBackToSearch, setShowBackToSearch] = useState(false);
+  const headerRef = useRef(null);
   const {loading,error,refetch,choosenPokemon} = useFetch();
+
+  useEffect(() => {
+    if (!('IntersectionObserver' in window) || !headerRef.current) return undefined;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setShowBackToSearch(!entry.isIntersecting);
+    });
+
+    observer.observe(headerRef.current);
+    return () => observer.disconnect();
+  }, []);
 
   const handleChange = e => {
     const search = e.target.value
@@ -21,35 +35,57 @@ function App() {
   }
 
   return (
-    <div className='App'>
+      <div className='App'>
       <Nav />
-      <div className="App__header">
-        <h1>PokeSearch</h1>
+      <header className="App__header" ref={headerRef}>
+        <div className="App__intro">
+          <p className="App__eyebrow">Pokémon database</p>
+          <h1>PokeSearch</h1>
+          <p className="App__subtitle">Discover stats and artwork for any Pokémon.</p>
+        </div>
         <form onSubmit={e=>handleSubmit(e)}>
+          <label className="sr-only" htmlFor="pokemon-search">Search for a Pokémon</label>
           <input 
+            id="pokemon-search"
+            name="pokemon"
             onChange={e=>handleChange(e)}
             type='text' 
-            placeholder="Ex. 'Squirtle' or '7'"
+            placeholder="Try “Squirtle” or “7”…"
+            autoComplete="off"
             value={pokemon}
             required
           />
           <button 
             type='submit'
-          >Search!</button>
+            disabled={loading}
+          >{loading ? 'Searching…' : 'Search'}</button>
         </form>
-      </div>
-      <div className='display'>
+      </header>
+      <main className='display' aria-live="polite" aria-busy={loading}>
         {loading&&<div className='display__loading'>
-          Loading, please wait...
+          Loading, please wait…
         </div>}
         {error&&<div className='display__error'>
-          Sorry, Pokemon not found, try again your search...
+          Pokémon not found. Try another name or ID.
         </div>}
         { choosenPokemon.name.length>0
           ?<Pokemon poke={choosenPokemon}/>
-          :<p>Start your search...</p>
+          :<div className="display__empty">
+            <span className="display__empty__icon" aria-hidden="true">✦</span>
+            <p>Start your search to reveal a Pokémon.</p>
+          </div>
         }
-      </div>
+      </main>
+      {showBackToSearch && (
+        <button
+          aria-label="Volver al buscador"
+          className="back-to-search"
+          onClick={() => headerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+          type="button"
+        >
+          <FiSearch aria-hidden="true" />
+        </button>
+      )}
     </div>
   );
 }

@@ -1,8 +1,8 @@
 .navbar{
-    padding: .5rem 1rem;
     background: steelblue;
     display: flex;
     flex-direction: row-reverse;
+    padding: .65rem 1rem;
 }
 
 .circle {
@@ -13,9 +13,21 @@
     justify-content: center;
     align-items: center;
     border-radius: 50%;
+    transition: transform .2s ease, background-color .2s ease;
+}
+
+.circle:hover {
+    background: rgb(71, 181, 255);
+    transform: translateY(-1px);
 }
 
 .svg-github-logo{
     width: 32px;
     filter: invert();
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .circle {
+        transition: none;
+    }
 }

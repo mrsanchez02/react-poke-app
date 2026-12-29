@@ -1,5 +1,6 @@
 import {useState} from 'react';
 import axios from 'axios';
+import { mapPokemonResponse } from '../services/pokemonMapper';
 
 const useFetch = () => {
 
@@ -23,16 +24,7 @@ const useFetch = () => {
     axios.get(URL)
     .then(res => {
       setData(res)
-      setChoosenPokemon({
-        id:res.data.id,
-        name:res.data.name,
-        img:res.data.sprites.front_default,
-        hp:res.data.stats[0].base_stat,
-        attack:res.data.stats[1].base_stat,
-        defense:res.data.stats[2].base_stat,
-        speed:res.data.stats[4].base_stat,
-        type:res.data.types[0].type.name
-      })
+      setChoosenPokemon(mapPokemonResponse(res.data))
       setError(false)
     })
     .catch(err => {

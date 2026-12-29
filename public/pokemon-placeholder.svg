@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Pokémon image unavailable">
+  <rect width="200" height="200" rx="16" fill="#d9eaf7"/>
+  <circle cx="100" cy="92" r="45" fill="#fff" stroke="#477ca8" stroke-width="6"/>
+  <path d="M58 92h84" stroke="#477ca8" stroke-width="6"/>
+  <circle cx="100" cy="92" r="14" fill="#fff" stroke="#477ca8" stroke-width="6"/>
+  <text x="100" y="165" text-anchor="middle" fill="#315a7d" font-family="Arial, sans-serif" font-size="14">No image</text>
+</svg>
