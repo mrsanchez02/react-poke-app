@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import axios from 'axios';
+import { fetchPokemon } from '../api/pokeApi';
 import { mapPokemonResponse } from '../services/pokemonMapper';
 
 const initialSearchState = {
@@ -9,7 +9,6 @@ const initialSearchState = {
 };
 
 const isRequestCancellation = error =>
-  (typeof axios.isCancel === 'function' && axios.isCancel(error)) ||
   error?.code === 'ERR_CANCELED' ||
   error?.name === 'CanceledError';
 
@@ -19,7 +18,6 @@ const useFetch = () => {
   const requestIdRef = useRef(0);
 
   const refetch = pokemonQuery => {
-    const url = `https://pokeapi.co/api/v2/pokemon/${pokemonQuery}`;
     const requestId = requestIdRef.current + 1;
 
     controllerRef.current?.abort();
@@ -32,8 +30,7 @@ const useFetch = () => {
       error: null,
     });
 
-    axios
-      .get(url, { signal: controllerRef.current.signal })
+    fetchPokemon(pokemonQuery, { signal: controllerRef.current.signal })
       .then(response => {
         if (requestId !== requestIdRef.current) return;
 

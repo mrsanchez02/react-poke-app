@@ -17,10 +17,10 @@ implementado y verificado por pruebas.
   - [x] Cancelar la petición anterior con `AbortController`.
   - [x] Ignorar respuestas de peticiones obsoletas.
   - [x] Ignorar errores producidos por cancelación.
-- [ ] **Paso 4 — Crear la capa de acceso a datos**
-  - [ ] `src/api/pokeApi.js`
-  - [ ] `src/constants/api.js`
-  - [ ] Mantener el mapper aislado en `src/services/pokemonMapper.js`.
+- [x] **Paso 4 — Crear la capa de acceso a datos**
+  - [x] `src/api/pokeApi.js`
+  - [x] `src/constants/api.js`
+  - [x] Mantener el mapper aislado en `src/services/pokemonMapper.js`.
 - [ ] **Paso 5 — Renombrar `useFetch` a `usePokemon`**
 - [ ] **Paso 6 — Eliminar estado derivado en `Pokemon`**
 - [ ] **Paso 7 — Dividir `PokemonDetails`**
