@@ -54,6 +54,27 @@ test('shows an error when the API request fails', async () => {
   });
 });
 
+test('clears the previous Pokémon when a later search fails', async () => {
+  axios.get
+    .mockResolvedValueOnce(squirtleResponse)
+    .mockRejectedValueOnce(new Error('Not found'));
+  render(<App />);
+
+  fireEvent.change(screen.getByPlaceholderText(/squirtle/i), {
+    target: { value: 'squirtle' },
+  });
+  fireEvent.click(screen.getByRole('button', { name: /search/i }));
+  await screen.findByRole('heading', { name: 'squirtle' });
+
+  fireEvent.change(screen.getByPlaceholderText(/squirtle/i), {
+    target: { value: 'missingno' },
+  });
+  fireEvent.click(screen.getByRole('button', { name: /search/i }));
+
+  await screen.findByText(/not found/i);
+  expect(screen.queryByRole('heading', { name: 'squirtle' })).not.toBeInTheDocument();
+});
+
 test('shows a loading message while the request is pending', () => {
   axios.get.mockReturnValueOnce(new Promise(() => {}));
   render(<App />);

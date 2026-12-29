@@ -10,7 +10,7 @@ function App() {
   const [pokemon, setPokemon] = useState("");
   const [showBackToSearch, setShowBackToSearch] = useState(false);
   const headerRef = useRef(null);
-  const {loading,error,refetch,choosenPokemon} = useFetch();
+  const { loading, status, refetch, pokemon: selectedPokemon } = useFetch();
 
   useEffect(() => {
     if (!('IntersectionObserver' in window) || !headerRef.current) return undefined;
@@ -62,19 +62,25 @@ function App() {
         </form>
       </header>
       <main className='display' aria-live="polite" aria-busy={loading}>
-        {loading&&<div className='display__loading'>
-          Loading, please wait…
-        </div>}
-        {error&&<div className='display__error'>
-          Pokémon not found. Try another name or ID.
-        </div>}
-        { choosenPokemon.name.length>0
-          ?<Pokemon poke={choosenPokemon}/>
-          :<div className="display__empty">
-            <span className="display__empty__icon" aria-hidden="true">✦</span>
-            <p>Start your search to reveal a Pokémon.</p>
+        {status === 'loading' && (
+          <div className='display__loading'>Loading, please wait…</div>
+        )}
+        {status === 'error' && (
+          <div className='display__error'>
+            Pokémon not found. Try another name or ID.
           </div>
-        }
+        )}
+        {status === 'success' && selectedPokemon ? (
+          <Pokemon poke={selectedPokemon} />
+        ) : (
+          status !== 'loading' &&
+          status !== 'error' && (
+            <div className="display__empty">
+              <span className="display__empty__icon" aria-hidden="true">✦</span>
+              <p>Start your search to reveal a Pokémon.</p>
+            </div>
+          )
+        )}
       </main>
       {showBackToSearch && (
         <button

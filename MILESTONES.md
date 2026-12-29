@@ -1,0 +1,34 @@
+# PokeSearch — Milestones
+
+Checklist de mejoras de Clean Code y SOLID. Cada milestone se marca cuando está
+implementado y verificado por pruebas.
+
+## Estado actual
+
+- [x] **Paso 1 — Corregir el mapeo de estadísticas**
+  - [x] Buscar las estadísticas por nombre (`hp`, `attack`, `defense`, `speed`).
+  - [x] Usar `0` como fallback cuando una estadística no existe.
+- [x] **Paso 2 — Normalizar el estado de búsqueda**
+  - [x] Unificar el estado en `status`, `pokemon` y `error`.
+  - [x] Limpiar el Pokémon anterior al iniciar una nueva búsqueda.
+  - [x] Limpiar el Pokémon anterior cuando la búsqueda falla.
+  - [x] Cubrir la regresión con una prueba de componente.
+- [ ] **Paso 3 — Cancelar peticiones y evitar respuestas fuera de orden**
+- [ ] **Paso 4 — Crear la capa de acceso a datos**
+  - [ ] `src/api/pokeApi.js`
+  - [ ] `src/constants/api.js`
+  - [ ] Mantener el mapper aislado en `src/services/pokemonMapper.js`.
+- [ ] **Paso 5 — Renombrar `useFetch` a `usePokemon`**
+- [ ] **Paso 6 — Eliminar estado derivado en `Pokemon`**
+- [ ] **Paso 7 — Dividir `PokemonDetails`**
+- [ ] **Paso 8 — Renombrar variables y centralizar constantes**
+- [ ] **Paso 9 — Ampliar pruebas unitarias y E2E**
+- [ ] **Paso 10 — Añadir Prettier y ejecutar la verificación completa**
+
+## Comandos de verificación
+
+```bash
+npm run test:ci
+npm run test:e2e
+npm run build
+```
