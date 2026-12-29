@@ -1,16 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react'
+import { useRef } from 'react'
 import './pokemon.css'
 import { POKEMON_PLACEHOLDER } from '../utils/pokemonImage';
 import { PokemonDetails } from './pokemonDetails';
 
 export const Pokemon = ({poke}) => {
-
-  const [pokemon, setPokemon] = useState({});
   const cardRef = useRef(null);
-
-  useEffect(()=>{
-    if(typeof(poke)!=='undefined') return setPokemon(poke);
-  },[poke])
 
   const handleImageError = (event) => {
     if (event.currentTarget.src.endsWith(POKEMON_PLACEHOLDER)) return;
@@ -25,10 +19,10 @@ export const Pokemon = ({poke}) => {
     <div className="pokemon__card" ref={cardRef}>
       
       <div className="pokemon__card__header">
-        <h2 className='pokemon__card__title'>{pokemon.name}</h2>
+        <h2 className='pokemon__card__title'>{poke.name}</h2>
         <img
-          src={pokemon.img}
-          alt={pokemon.name ? `${pokemon.name} artwork` : 'Pokémon artwork'}
+          src={poke.img}
+          alt={poke.name ? `${poke.name} artwork` : 'Pokémon artwork'}
           width="200"
           height="200"
           loading="lazy"
@@ -37,15 +31,15 @@ export const Pokemon = ({poke}) => {
       </div>
 
       <div className='content'>
-        <p><span>Type:</span> {pokemon.type}</p>
-        <p><span>HP:</span> {pokemon.hp}</p>
-        <p><span>Attack:</span> {pokemon.attack}</p>
-        <p><span>Defense:</span> {pokemon.defense}</p>
-        <p><span>Speed:</span> {pokemon.speed}</p>
+        <p><span>Type:</span> {poke.type}</p>
+        <p><span>HP:</span> {poke.hp}</p>
+        <p><span>Attack:</span> {poke.attack}</p>
+        <p><span>Defense:</span> {poke.defense}</p>
+        <p><span>Speed:</span> {poke.speed}</p>
       </div>
       <PokemonDetails
-        moves={pokemon.moves}
-        abilities={pokemon.abilities}
+        moves={poke.moves}
+        abilities={poke.abilities}
         onResourceSelect={focusCard}
       />
     </div>
