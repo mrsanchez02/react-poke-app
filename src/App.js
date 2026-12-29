@@ -57,7 +57,6 @@ function App() {
           />
           <button 
             type='submit'
-            disabled={loading}
           >{loading ? 'Searching…' : 'Search'}</button>
         </form>
       </header>

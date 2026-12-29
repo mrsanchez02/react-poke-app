@@ -34,6 +34,7 @@ test('searches for a Pokémon and displays its details', async () => {
 
   expect(axios.get).toHaveBeenCalledWith(
     'https://pokeapi.co/api/v2/pokemon/squirtle',
+    expect.objectContaining({ signal: expect.any(AbortSignal) }),
   );
   expect(await screen.findByRole('heading', { name: 'squirtle' })).toBeInTheDocument();
   expect(screen.getByText('water')).toBeInTheDocument();
@@ -73,6 +74,93 @@ test('clears the previous Pokémon when a later search fails', async () => {
 
   await screen.findByText(/not found/i);
   expect(screen.queryByRole('heading', { name: 'squirtle' })).not.toBeInTheDocument();
+});
+
+test('cancels the previous request when a new search starts', async () => {
+  let resolveFirstRequest;
+  let resolveSecondRequest;
+  let firstRequestConfig;
+
+  axios.get
+    .mockImplementationOnce((url, config) => {
+      firstRequestConfig = config;
+      return new Promise(resolve => {
+        resolveFirstRequest = resolve;
+      });
+    })
+    .mockImplementationOnce(
+      () =>
+        new Promise(resolve => {
+          resolveSecondRequest = resolve;
+        }),
+    );
+
+  render(<App />);
+
+  fireEvent.change(screen.getByPlaceholderText(/squirtle/i), {
+    target: { value: 'squirtle' },
+  });
+  fireEvent.click(screen.getByRole('button', { name: /search/i }));
+
+  fireEvent.change(screen.getByPlaceholderText(/squirtle/i), {
+    target: { value: 'pikachu' },
+  });
+  fireEvent.click(screen.getByRole('button', { name: /search/i }));
+
+  expect(firstRequestConfig.signal.aborted).toBe(true);
+
+  resolveFirstRequest(squirtleResponse);
+  resolveSecondRequest({
+    data: {
+      ...squirtleResponse.data,
+      name: 'pikachu',
+    },
+  });
+
+  expect(await screen.findByRole('heading', { name: 'pikachu' })).toBeInTheDocument();
+  expect(screen.queryByRole('heading', { name: 'squirtle' })).not.toBeInTheDocument();
+});
+
+test('does not show an error when a request is canceled', async () => {
+  let rejectFirstRequest;
+  let resolveSecondRequest;
+
+  axios.get
+    .mockImplementationOnce(
+      () =>
+        new Promise((resolve, reject) => {
+          rejectFirstRequest = reject;
+        }),
+    )
+    .mockImplementationOnce(
+      () =>
+        new Promise(resolve => {
+          resolveSecondRequest = resolve;
+        }),
+    );
+
+  render(<App />);
+
+  fireEvent.change(screen.getByPlaceholderText(/squirtle/i), {
+    target: { value: 'squirtle' },
+  });
+  fireEvent.click(screen.getByRole('button', { name: /search/i }));
+
+  fireEvent.change(screen.getByPlaceholderText(/squirtle/i), {
+    target: { value: 'pikachu' },
+  });
+  fireEvent.click(screen.getByRole('button', { name: /search/i }));
+
+  rejectFirstRequest({ code: 'ERR_CANCELED' });
+  resolveSecondRequest({
+    data: {
+      ...squirtleResponse.data,
+      name: 'pikachu',
+    },
+  });
+
+  expect(await screen.findByRole('heading', { name: 'pikachu' })).toBeInTheDocument();
+  expect(screen.queryByText(/not found/i)).not.toBeInTheDocument();
 });
 
 test('shows a loading message while the request is pending', () => {

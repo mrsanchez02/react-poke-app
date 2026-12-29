@@ -13,7 +13,10 @@ implementado y verificado por pruebas.
   - [x] Limpiar el Pokémon anterior al iniciar una nueva búsqueda.
   - [x] Limpiar el Pokémon anterior cuando la búsqueda falla.
   - [x] Cubrir la regresión con una prueba de componente.
-- [ ] **Paso 3 — Cancelar peticiones y evitar respuestas fuera de orden**
+- [x] **Paso 3 — Cancelar peticiones y evitar respuestas fuera de orden**
+  - [x] Cancelar la petición anterior con `AbortController`.
+  - [x] Ignorar respuestas de peticiones obsoletas.
+  - [x] Ignorar errores producidos por cancelación.
 - [ ] **Paso 4 — Crear la capa de acceso a datos**
   - [ ] `src/api/pokeApi.js`
   - [ ] `src/constants/api.js`
