@@ -21,7 +21,9 @@ implementado y verificado por pruebas.
   - [x] `src/api/pokeApi.js`
   - [x] `src/constants/api.js`
   - [x] Mantener el mapper aislado en `src/services/pokemonMapper.js`.
-- [ ] **Paso 5 — Renombrar `useFetch` a `usePokemon`**
+- [x] **Paso 5 — Renombrar `useFetch` a `usePokemon`**
+  - [x] Renombrar el archivo y el hook.
+  - [x] Renombrar `refetch` a `searchPokemon`.
 - [ ] **Paso 6 — Eliminar estado derivado en `Pokemon`**
 - [ ] **Paso 7 — Dividir `PokemonDetails`**
 - [ ] **Paso 8 — Renombrar variables y centralizar constantes**

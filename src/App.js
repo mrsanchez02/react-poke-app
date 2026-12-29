@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { FiSearch } from 'react-icons/fi';
 import './App.css';
 import { Pokemon } from './components/Pokemon';
-import useFetch from './hooks/useFetch';
+import usePokemon from './hooks/usePokemon';
 import Nav from './components/layout/Nav';
 
 function App() {
@@ -10,7 +10,7 @@ function App() {
   const [pokemon, setPokemon] = useState("");
   const [showBackToSearch, setShowBackToSearch] = useState(false);
   const headerRef = useRef(null);
-  const { loading, status, refetch, pokemon: selectedPokemon } = useFetch();
+  const { loading, status, searchPokemon, pokemon: selectedPokemon } = usePokemon();
 
   useEffect(() => {
     if (!('IntersectionObserver' in window) || !headerRef.current) return undefined;
@@ -30,7 +30,7 @@ function App() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    refetch(pokemon)
+    searchPokemon(pokemon)
     setPokemon("");
   }
 

@@ -12,12 +12,12 @@ const isRequestCancellation = error =>
   error?.code === 'ERR_CANCELED' ||
   error?.name === 'CanceledError';
 
-const useFetch = () => {
+const usePokemon = () => {
   const [searchState, setSearchState] = useState(initialSearchState);
   const controllerRef = useRef(null);
   const requestIdRef = useRef(0);
 
-  const refetch = pokemonQuery => {
+  const searchPokemon = pokemonQuery => {
     const requestId = requestIdRef.current + 1;
 
     controllerRef.current?.abort();
@@ -63,8 +63,8 @@ const useFetch = () => {
   return {
     ...searchState,
     loading: searchState.status === 'loading',
-    refetch,
+    searchPokemon,
   };
 };
 
-export default useFetch;
+export default usePokemon;
