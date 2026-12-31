@@ -42,10 +42,7 @@ test('maps a PokeAPI response into the card model', () => {
 
 test('maps every Pokémon type into the card model', () => {
   const pokemon = mapPokemonResponse({
-    types: [
-      { type: { name: 'water' } },
-      { type: { name: 'flying' } },
-    ],
+    types: [{ type: { name: 'water' } }, { type: { name: 'flying' } }],
   });
 
   expect(pokemon.type).toBe('water, flying');

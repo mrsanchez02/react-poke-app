@@ -14,7 +14,7 @@ test('renders the selected Pokémon stats', () => {
         defense: 40,
         speed: 90,
       }}
-    />,
+    />
   );
 
   expect(screen.getByRole('heading', { name: 'pikachu' })).toBeInTheDocument();
@@ -36,7 +36,7 @@ test('falls back to the local placeholder when the image fails', () => {
         defense: 0,
         speed: 0,
       }}
-    />,
+    />
   );
 
   const image = screen.getByRole('img', { name: 'missing-image artwork' });

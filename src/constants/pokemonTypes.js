@@ -1,7 +1,21 @@
 import {
-  GiBugNet, GiCircle, GiDragonHead, GiElectric, GiFairyWand, GiFeather,
-  GiFire, GiGhost, GiGrass, GiIceCube, GiMoon, GiPoison, GiPsychicWaves,
-  GiPunch, GiRock, GiSteelwingEmblem, GiWaterDrop,
+  GiBugNet,
+  GiCircle,
+  GiDragonHead,
+  GiElectric,
+  GiFairyWand,
+  GiFeather,
+  GiFire,
+  GiGhost,
+  GiGrass,
+  GiIceCube,
+  GiMoon,
+  GiPoison,
+  GiPsychicWaves,
+  GiPunch,
+  GiRock,
+  GiSteelwingEmblem,
+  GiWaterDrop,
 } from 'react-icons/gi';
 
 import { FiInfo } from 'react-icons/fi';

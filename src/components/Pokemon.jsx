@@ -1,10 +1,10 @@
-import { useRef } from 'react'
-import './pokemon.css'
+import { useRef } from 'react';
+import './pokemon.css';
 import { POKEMON_PLACEHOLDER } from '../utils/pokemonImage';
 import { formatPokemonNumber } from '../utils/pokemonNumber';
 import { PokemonDetails } from './PokemonDetails/PokemonDetails';
 
-export const Pokemon = ({poke}) => {
+export const Pokemon = ({ poke }) => {
   const cardRef = useRef(null);
   const pokemonNumber = formatPokemonNumber(poke.id);
 
@@ -19,10 +19,9 @@ export const Pokemon = ({poke}) => {
 
   return (
     <div className="pokemon__card" ref={cardRef}>
-      
       <div className="pokemon__card__header">
         <div className="pokemon__card__heading">
-          <h2 className='pokemon__card__title'>{poke.name}</h2>
+          <h2 className="pokemon__card__title">{poke.name}</h2>
           {pokemonNumber && (
             <span className="pokemon__card__number" aria-label={`Pokémon number ${pokemonNumber}`}>
               #{pokemonNumber}
@@ -39,18 +38,24 @@ export const Pokemon = ({poke}) => {
         />
       </div>
 
-      <div className='content'>
-        <p><span>Type:</span> {poke.type}</p>
-        <p><span>HP:</span> {poke.hp}</p>
-        <p><span>Attack:</span> {poke.attack}</p>
-        <p><span>Defense:</span> {poke.defense}</p>
-        <p><span>Speed:</span> {poke.speed}</p>
+      <div className="content">
+        <p>
+          <span>Type:</span> {poke.type}
+        </p>
+        <p>
+          <span>HP:</span> {poke.hp}
+        </p>
+        <p>
+          <span>Attack:</span> {poke.attack}
+        </p>
+        <p>
+          <span>Defense:</span> {poke.defense}
+        </p>
+        <p>
+          <span>Speed:</span> {poke.speed}
+        </p>
       </div>
-      <PokemonDetails
-        moves={poke.moves}
-        abilities={poke.abilities}
-        onResourceSelect={focusCard}
-      />
+      <PokemonDetails moves={poke.moves} abilities={poke.abilities} onResourceSelect={focusCard} />
     </div>
-  )
-}
+  );
+};

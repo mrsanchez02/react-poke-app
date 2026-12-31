@@ -6,9 +6,8 @@ import './pokemonDetails.css';
 import { UI_TEXT } from '../../constants/ui';
 
 export const PokemonDetails = ({ moves = [], abilities = [], onResourceSelect }) => {
-  const {
-    detail, error, loading, selectedKey, selectResource,
-  } = useResourceDetails(onResourceSelect);
+  const { detail, error, loading, selectedKey, selectResource } =
+    useResourceDetails(onResourceSelect);
 
   return (
     <section className="pokemon-details" aria-label="Pokémon moves and abilities">
@@ -26,7 +25,9 @@ export const PokemonDetails = ({ moves = [], abilities = [], onResourceSelect })
               resources={moves}
               selectedKey={selectedKey}
             />
-          ) : <p className="resource-section__empty">{UI_TEXT.resource.noMoves}</p>}
+          ) : (
+            <p className="resource-section__empty">{UI_TEXT.resource.noMoves}</p>
+          )}
         </div>
 
         <div className="resource-section">
@@ -42,7 +43,9 @@ export const PokemonDetails = ({ moves = [], abilities = [], onResourceSelect })
               resources={abilities}
               selectedKey={selectedKey}
             />
-          ) : <p className="resource-section__empty">{UI_TEXT.resource.noAbilities}</p>}
+          ) : (
+            <p className="resource-section__empty">{UI_TEXT.resource.noAbilities}</p>
+          )}
         </div>
       </div>
 

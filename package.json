@@ -20,6 +20,8 @@
     "test:ci": "react-scripts test --watchAll=false --runInBand",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
+    "format": "prettier --write \"src/**/*.{js,jsx,css}\" \"e2e/**/*.js\" \"playwright.config.js\" \"package.json\"",
+    "format:check": "prettier --check \"src/**/*.{js,jsx,css}\" \"e2e/**/*.js\" \"playwright.config.js\" \"package.json\"",
     "eject": "react-scripts eject"
   },
   "eslintConfig": {
@@ -41,6 +43,7 @@
     ]
   },
   "devDependencies": {
-    "@playwright/test": "^1.66.1"
+    "@playwright/test": "^1.66.1",
+    "prettier": "^3.10.3"
   }
 }

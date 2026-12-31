@@ -1,33 +1,35 @@
-.navbar{
-    background: steelblue;
-    display: flex;
-    flex-direction: row-reverse;
-    padding: .65rem 1rem;
+.navbar {
+  background: steelblue;
+  display: flex;
+  flex-direction: row-reverse;
+  padding: 0.65rem 1rem;
 }
 
 .circle {
-    width: 40px;
-    height: 40px;
-    background: rgb(0, 0, 0);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: 50%;
-    transition: transform .2s ease, background-color .2s ease;
+  width: 40px;
+  height: 40px;
+  background: rgb(0, 0, 0);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
 }
 
 .circle:hover {
-    background: rgb(71, 181, 255);
-    transform: translateY(-1px);
+  background: rgb(71, 181, 255);
+  transform: translateY(-1px);
 }
 
-.svg-github-logo{
-    width: 32px;
-    filter: invert();
+.svg-github-logo {
+  width: 32px;
+  filter: invert();
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .circle {
-        transition: none;
-    }
+  .circle {
+    transition: none;
+  }
 }

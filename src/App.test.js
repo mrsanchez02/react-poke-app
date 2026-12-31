@@ -34,7 +34,7 @@ test('searches for a Pokémon and displays its details', async () => {
 
   expect(axios.get).toHaveBeenCalledWith(
     'https://pokeapi.co/api/v2/pokemon/squirtle',
-    expect.objectContaining({ signal: expect.any(AbortSignal) }),
+    expect.objectContaining({ signal: expect.any(AbortSignal) })
   );
   expect(await screen.findByRole('heading', { name: 'squirtle' })).toBeInTheDocument();
   expect(screen.getByText('water')).toBeInTheDocument();
@@ -56,9 +56,7 @@ test('shows an error when the API request fails', async () => {
 });
 
 test('clears the previous Pokémon when a later search fails', async () => {
-  axios.get
-    .mockResolvedValueOnce(squirtleResponse)
-    .mockRejectedValueOnce(new Error('Not found'));
+  axios.get.mockResolvedValueOnce(squirtleResponse).mockRejectedValueOnce(new Error('Not found'));
   render(<App />);
 
   fireEvent.change(screen.getByPlaceholderText(/squirtle/i), {
@@ -84,15 +82,15 @@ test('cancels the previous request when a new search starts', async () => {
   axios.get
     .mockImplementationOnce((url, config) => {
       firstRequestConfig = config;
-      return new Promise(resolve => {
+      return new Promise((resolve) => {
         resolveFirstRequest = resolve;
       });
     })
     .mockImplementationOnce(
       () =>
-        new Promise(resolve => {
+        new Promise((resolve) => {
           resolveSecondRequest = resolve;
-        }),
+        })
     );
 
   render(<App />);
@@ -130,13 +128,13 @@ test('does not show an error when a request is canceled', async () => {
       () =>
         new Promise((resolve, reject) => {
           rejectFirstRequest = reject;
-        }),
+        })
     )
     .mockImplementationOnce(
       () =>
-        new Promise(resolve => {
+        new Promise((resolve) => {
           resolveSecondRequest = resolve;
-        }),
+        })
     );
 
   render(<App />);
@@ -199,8 +197,5 @@ test('uses official artwork when it is available', async () => {
   fireEvent.click(screen.getByRole('button', { name: /search/i }));
 
   const image = await screen.findByRole('img', { name: 'gholdengo artwork' });
-  expect(image).toHaveAttribute(
-    'src',
-    'https://example.com/1000-official-artwork.png',
-  );
+  expect(image).toHaveAttribute('src', 'https://example.com/1000-official-artwork.png');
 });

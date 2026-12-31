@@ -8,16 +8,15 @@ const initialSearchState = {
   error: null,
 };
 
-const isRequestCancellation = error =>
-  error?.code === 'ERR_CANCELED' ||
-  error?.name === 'CanceledError';
+const isRequestCancellation = (error) =>
+  error?.code === 'ERR_CANCELED' || error?.name === 'CanceledError';
 
 const usePokemon = () => {
   const [searchState, setSearchState] = useState(initialSearchState);
   const controllerRef = useRef(null);
   const requestIdRef = useRef(0);
 
-  const searchPokemon = pokemonQuery => {
+  const searchPokemon = (pokemonQuery) => {
     const requestId = requestIdRef.current + 1;
 
     controllerRef.current?.abort();
@@ -31,7 +30,7 @@ const usePokemon = () => {
     });
 
     fetchPokemon(pokemonQuery, { signal: controllerRef.current.signal })
-      .then(response => {
+      .then((response) => {
         if (requestId !== requestIdRef.current) return;
 
         setSearchState({
@@ -40,7 +39,7 @@ const usePokemon = () => {
           error: null,
         });
       })
-      .catch(error => {
+      .catch((error) => {
         if (requestId !== requestIdRef.current || isRequestCancellation(error)) {
           return;
         }
@@ -57,7 +56,7 @@ const usePokemon = () => {
     () => () => {
       controllerRef.current?.abort();
     },
-    [],
+    []
   );
 
   return {

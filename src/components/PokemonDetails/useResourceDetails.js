@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import axios from 'axios';
 
-export const useResourceDetails = onResourceSelect => {
+export const useResourceDetails = (onResourceSelect) => {
   const [selectedKey, setSelectedKey] = useState(null);
   const [detail, setDetail] = useState(null);
   const [loading, setLoading] = useState(false);

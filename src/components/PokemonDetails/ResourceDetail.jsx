@@ -3,7 +3,7 @@ import { TypeBadge } from './TypeBadge';
 import { UI_TEXT } from '../../constants/ui';
 
 const getEnglishEntry = (entries = [], field) =>
-  entries.find(entry => entry.language?.name === 'en')?.[field] || '';
+  entries.find((entry) => entry.language?.name === 'en')?.[field] || '';
 
 export const ResourceDetail = ({ category, detail, loading, error }) => {
   if (loading) {
@@ -32,10 +32,18 @@ export const ResourceDetail = ({ category, detail, loading, error }) => {
           <TypeBadge type={detail.type?.name} />
         </div>
         <div className="resource-detail__stats">
-          <span>Power <strong>{detail.power ?? '—'}</strong></span>
-          <span>Accuracy <strong>{detail.accuracy ?? '—'}%</strong></span>
-          <span>PP <strong>{detail.pp ?? '—'}</strong></span>
-          <span>Class <strong>{detail.damage_class?.name || '—'}</strong></span>
+          <span>
+            Power <strong>{detail.power ?? '—'}</strong>
+          </span>
+          <span>
+            Accuracy <strong>{detail.accuracy ?? '—'}%</strong>
+          </span>
+          <span>
+            PP <strong>{detail.pp ?? '—'}</strong>
+          </span>
+          <span>
+            Class <strong>{detail.damage_class?.name || '—'}</strong>
+          </span>
         </div>
         {getEnglishEntry(detail.effect_entries, 'short_effect') && (
           <p>{getEnglishEntry(detail.effect_entries, 'short_effect')}</p>
@@ -48,7 +56,7 @@ export const ResourceDetail = ({ category, detail, loading, error }) => {
     <div className="resource-detail">
       <div className="resource-detail__heading">
         <h4>{detail.name.replaceAll('-', ' ')}</h4>
-          <span className="resource-detail__label">{UI_TEXT.resource.ability}</span>
+        <span className="resource-detail__label">{UI_TEXT.resource.ability}</span>
       </div>
       {getEnglishEntry(detail.effect_entries, 'short_effect') && (
         <p>{getEnglishEntry(detail.effect_entries, 'short_effect')}</p>

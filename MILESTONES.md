@@ -37,7 +37,9 @@ implementado y verificado por pruebas.
 - [x] **Paso 9 — Ampliar pruebas unitarias y E2E**
 - [x] Cubrir múltiples tipos, estados vacíos y errores de recursos.
 - [x] Verificar cache, fallback de descripciones, cancelación y autoscroll.
-- [ ] **Paso 10 — Añadir Prettier y ejecutar la verificación completa**
+- [x] **Paso 10 — Añadir Prettier y ejecutar la verificación completa**
+- [x] Configurar Prettier y añadir scripts `format` y `format:check`.
+- [x] Formatear el código y verificar unit tests, E2E y build.
 
 ## Comandos de verificación
 

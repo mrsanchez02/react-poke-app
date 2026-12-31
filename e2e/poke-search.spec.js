@@ -27,10 +27,10 @@ const squirtleResponse = {
 };
 
 async function mockPokemonApi(page, response, status = 200) {
-  await page.route('https://pokeapi.co/api/v2/pokemon/**', route =>
-    route.fulfill({ status, json: response }),
+  await page.route('https://pokeapi.co/api/v2/pokemon/**', (route) =>
+    route.fulfill({ status, json: response })
   );
-  await page.route('https://pokeapi.co/api/v2/move/**', route =>
+  await page.route('https://pokeapi.co/api/v2/move/**', (route) =>
     route.fulfill({
       json: {
         name: 'water-gun',
@@ -41,15 +41,15 @@ async function mockPokemonApi(page, response, status = 200) {
         damage_class: { name: 'special' },
         effect_entries: [{ language: { name: 'en' }, short_effect: 'Damages the target.' }],
       },
-    }),
+    })
   );
-  await page.route('https://pokeapi.co/api/v2/ability/**', route =>
+  await page.route('https://pokeapi.co/api/v2/ability/**', (route) =>
     route.fulfill({
       json: {
         name: 'torrent',
         effect_entries: [{ language: { name: 'en' }, short_effect: 'Powers up Water-type moves.' }],
       },
-    }),
+    })
   );
 }
 
@@ -137,8 +137,8 @@ test('shows empty states for Pokémon without moves or abilities', async ({ page
 
 test('shows an error when a move detail request fails', async ({ page }) => {
   await mockPokemonApi(page, squirtleResponse);
-  await page.route('https://pokeapi.co/api/v2/move/water-gun', route =>
-    route.fulfill({ status: 500, json: { message: 'Server error' } }),
+  await page.route('https://pokeapi.co/api/v2/move/water-gun', (route) =>
+    route.fulfill({ status: 500, json: { message: 'Server error' } })
   );
   await page.goto('/');
   await searchPokemon(page);
