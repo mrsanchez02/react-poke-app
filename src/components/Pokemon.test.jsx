@@ -5,6 +5,7 @@ test('renders the selected Pokémon stats', () => {
   render(
     <Pokemon
       poke={{
+        id: 25,
         name: 'pikachu',
         img: 'https://example.com/pikachu.png',
         type: 'electric',
@@ -17,6 +18,7 @@ test('renders the selected Pokémon stats', () => {
   );
 
   expect(screen.getByRole('heading', { name: 'pikachu' })).toBeInTheDocument();
+  expect(screen.getByText('#0025')).toBeInTheDocument();
   expect(screen.getByText('electric')).toBeInTheDocument();
   expect(screen.getByText('90')).toBeInTheDocument();
 });
@@ -25,6 +27,7 @@ test('falls back to the local placeholder when the image fails', () => {
   render(
     <Pokemon
       poke={{
+        id: 7,
         name: 'missing-image',
         img: 'https://example.com/missing.png',
         type: 'unknown',

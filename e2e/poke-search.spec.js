@@ -65,6 +65,7 @@ test('searches by Pokémon name and displays the result', async ({ page }) => {
   await searchPokemon(page);
 
   await expect(page.getByRole('heading', { name: 'squirtle' })).toBeVisible();
+  await expect(page.getByText('#0007', { exact: true })).toBeVisible();
   await expect(page.getByText('Type: water', { exact: true })).toBeVisible();
 });
 
