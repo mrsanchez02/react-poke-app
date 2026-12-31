@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import axios from 'axios';
 import { PokemonDetails } from './PokemonDetails/PokemonDetails';
 
@@ -58,4 +58,56 @@ test('loads and displays an ability description', async () => {
 
   expect(await screen.findByText('Powers up Fire-type moves.')).toBeInTheDocument();
   expect(screen.getByText('Ability')).toBeInTheDocument();
+});
+
+test('renders empty states when no moves or abilities are available', () => {
+  render(<PokemonDetails />);
+
+  expect(screen.getByText('No moves available.')).toBeInTheDocument();
+  expect(screen.getByText('No abilities available.')).toBeInTheDocument();
+  expect(screen.queryByRole('button')).not.toBeInTheDocument();
+});
+
+test('shows an error when a resource detail cannot be loaded', async () => {
+  axios.get.mockRejectedValueOnce(new Error('Network error'));
+
+  render(<PokemonDetails {...resources} />);
+  fireEvent.click(screen.getByRole('button', { name: /flamethrower/i }));
+
+  expect(await screen.findByText('Unable to load these details.')).toBeInTheDocument();
+});
+
+test('does not render a description when no English entry exists', async () => {
+  axios.get.mockResolvedValueOnce({
+    data: {
+      name: 'flamethrower',
+      type: { name: 'fire' },
+      effect_entries: [{ language: { name: 'es' }, short_effect: 'Quema al objetivo.' }],
+    },
+  });
+
+  render(<PokemonDetails {...resources} />);
+  fireEvent.click(screen.getByRole('button', { name: /flamethrower/i }));
+
+  await screen.findByRole('heading', { name: 'flamethrower' });
+  expect(screen.queryByText('Quema al objetivo.')).not.toBeInTheDocument();
+});
+
+test('reuses a loaded resource from cache', async () => {
+  axios.get.mockResolvedValueOnce({
+    data: {
+      name: 'flamethrower',
+      type: { name: 'fire' },
+      effect_entries: [],
+    },
+  });
+
+  render(<PokemonDetails {...resources} />);
+  const move = screen.getByRole('button', { name: /flamethrower/i });
+
+  fireEvent.click(move);
+  await screen.findByRole('heading', { name: 'flamethrower' });
+  fireEvent.click(move);
+
+  await waitFor(() => expect(axios.get).toHaveBeenCalledTimes(1));
 });

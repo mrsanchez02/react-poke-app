@@ -39,3 +39,14 @@ test('maps a PokeAPI response into the card model', () => {
   expect(pokemon.moves).toHaveLength(1);
   expect(pokemon.abilities).toHaveLength(1);
 });
+
+test('maps every Pokémon type into the card model', () => {
+  const pokemon = mapPokemonResponse({
+    types: [
+      { type: { name: 'water' } },
+      { type: { name: 'flying' } },
+    ],
+  });
+
+  expect(pokemon.type).toBe('water, flying');
+});

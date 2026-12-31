@@ -34,7 +34,9 @@ implementado y verificado por pruebas.
 - [x] **Paso 8 — Renombrar variables y centralizar constantes**
 - [x] Verificar y usar los nombres corregidos en pasos anteriores (`selectedPokemon`, `pokemonQuery`, `searchPokemon`).
 - [x] Centralizar los mapas de tipos y textos de interfaz.
-- [ ] **Paso 9 — Ampliar pruebas unitarias y E2E**
+- [x] **Paso 9 — Ampliar pruebas unitarias y E2E**
+- [x] Cubrir múltiples tipos, estados vacíos y errores de recursos.
+- [x] Verificar cache, fallback de descripciones, cancelación y autoscroll.
 - [ ] **Paso 10 — Añadir Prettier y ejecutar la verificación completa**
 
 ## Comandos de verificación

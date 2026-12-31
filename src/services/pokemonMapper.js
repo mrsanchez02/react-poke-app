@@ -14,7 +14,7 @@ export const mapPokemonResponse = (pokemonData) => {
     attack: getStat(stats, 'attack'),
     defense: getStat(stats, 'defense'),
     speed: getStat(stats, 'speed'),
-    type: pokemonData.types?.[0]?.type?.name || '',
+    type: pokemonData.types?.map(({ type }) => type?.name).filter(Boolean).join(', ') || '',
     moves: pokemonData.moves || [],
     abilities: pokemonData.abilities || [],
   };
