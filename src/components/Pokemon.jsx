@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import './pokemon.css'
 import { POKEMON_PLACEHOLDER } from '../utils/pokemonImage';
-import { PokemonDetails } from './pokemonDetails';
+import { PokemonDetails } from './PokemonDetails/PokemonDetails';
 
 export const Pokemon = ({poke}) => {
   const cardRef = useRef(null);

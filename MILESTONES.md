@@ -27,7 +27,10 @@ implementado y verificado por pruebas.
 - [x] **Paso 6 — Eliminar estado derivado en `Pokemon`**
   - [x] Renderizar directamente la prop `poke`.
   - [x] Eliminar el `useEffect` y el estado local duplicado.
-- [ ] **Paso 7 — Dividir `PokemonDetails`**
+- [x] **Paso 7 — Dividir `PokemonDetails`**
+  - [x] Separar la lista de recursos y el detalle.
+  - [x] Extraer `TypeBadge`.
+  - [x] Extraer la carga y cache a `useResourceDetails`.
 - [ ] **Paso 8 — Renombrar variables y centralizar constantes**
 - [ ] **Paso 9 — Ampliar pruebas unitarias y E2E**
 - [ ] **Paso 10 — Añadir Prettier y ejecutar la verificación completa**

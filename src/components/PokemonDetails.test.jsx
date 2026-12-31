@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import axios from 'axios';
-import { PokemonDetails } from './pokemonDetails';
+import { PokemonDetails } from './PokemonDetails/PokemonDetails';
 
 jest.mock('axios');
 
