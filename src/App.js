@@ -4,6 +4,7 @@ import './App.css';
 import { Pokemon } from './components/Pokemon';
 import usePokemon from './hooks/usePokemon';
 import Nav from './components/layout/Nav';
+import { UI_TEXT } from './constants/ui';
 
 function App() {
 
@@ -44,29 +45,29 @@ function App() {
           <p className="App__subtitle">Discover stats and artwork for any Pokémon.</p>
         </div>
         <form onSubmit={e=>handleSubmit(e)}>
-          <label className="sr-only" htmlFor="pokemon-search">Search for a Pokémon</label>
+          <label className="sr-only" htmlFor="pokemon-search">{UI_TEXT.search.label}</label>
           <input 
             id="pokemon-search"
             name="pokemon"
             onChange={e=>handleChange(e)}
             type='text' 
-            placeholder="Try “Squirtle” or “7”…"
+            placeholder={UI_TEXT.search.placeholder}
             autoComplete="off"
             value={pokemon}
             required
           />
           <button 
             type='submit'
-          >{loading ? 'Searching…' : 'Search'}</button>
+          >{loading ? UI_TEXT.search.loadingButton : UI_TEXT.search.idleButton}</button>
         </form>
       </header>
       <main className='display' aria-live="polite" aria-busy={loading}>
         {status === 'loading' && (
-          <div className='display__loading'>Loading, please wait…</div>
+          <div className='display__loading'>{UI_TEXT.status.loading}</div>
         )}
         {status === 'error' && (
           <div className='display__error'>
-            Pokémon not found. Try another name or ID.
+            {UI_TEXT.status.error}
           </div>
         )}
         {status === 'success' && selectedPokemon ? (
@@ -76,14 +77,14 @@ function App() {
           status !== 'error' && (
             <div className="display__empty">
               <span className="display__empty__icon" aria-hidden="true">✦</span>
-              <p>Start your search to reveal a Pokémon.</p>
+              <p>{UI_TEXT.status.empty}</p>
             </div>
           )
         )}
       </main>
       {showBackToSearch && (
         <button
-          aria-label="Volver al buscador"
+          aria-label={UI_TEXT.navigation.backToSearch}
           className="back-to-search"
           onClick={() => headerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
           type="button"

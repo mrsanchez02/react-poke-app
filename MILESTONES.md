@@ -31,7 +31,9 @@ implementado y verificado por pruebas.
   - [x] Separar la lista de recursos y el detalle.
   - [x] Extraer `TypeBadge`.
   - [x] Extraer la carga y cache a `useResourceDetails`.
-- [ ] **Paso 8 — Renombrar variables y centralizar constantes**
+- [x] **Paso 8 — Renombrar variables y centralizar constantes**
+- [x] Verificar y usar los nombres corregidos en pasos anteriores (`selectedPokemon`, `pokemonQuery`, `searchPokemon`).
+- [x] Centralizar los mapas de tipos y textos de interfaz.
 - [ ] **Paso 9 — Ampliar pruebas unitarias y E2E**
 - [ ] **Paso 10 — Añadir Prettier y ejecutar la verificación completa**
 

@@ -101,3 +101,10 @@ test('shows an error for a missing Pokémon', async ({ page }) => {
 
   await expect(page.getByText(/not found/i)).toBeVisible();
 });
+
+test('shows the shared empty-state copy before a search', async ({ page }) => {
+  await page.goto('/');
+
+  await expect(page.getByText('Start your search to reveal a Pokémon.')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Search' })).toBeVisible();
+});

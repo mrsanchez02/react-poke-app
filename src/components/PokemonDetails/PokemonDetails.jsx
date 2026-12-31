@@ -3,6 +3,7 @@ import { ResourceDetail } from './ResourceDetail';
 import { ResourceList } from './ResourceList';
 import { useResourceDetails } from './useResourceDetails';
 import './pokemonDetails.css';
+import { UI_TEXT } from '../../constants/ui';
 
 export const PokemonDetails = ({ moves = [], abilities = [], onResourceSelect }) => {
   const {
@@ -15,7 +16,7 @@ export const PokemonDetails = ({ moves = [], abilities = [], onResourceSelect })
         <div className="resource-section">
           <div className="resource-section__title">
             <FiBookOpen aria-hidden="true" />
-            <h3>Moves</h3>
+            <h3>{UI_TEXT.resource.moves}</h3>
             <span>{moves.length}</span>
           </div>
           {moves.length > 0 ? (
@@ -25,13 +26,13 @@ export const PokemonDetails = ({ moves = [], abilities = [], onResourceSelect })
               resources={moves}
               selectedKey={selectedKey}
             />
-          ) : <p className="resource-section__empty">No moves available.</p>}
+          ) : <p className="resource-section__empty">{UI_TEXT.resource.noMoves}</p>}
         </div>
 
         <div className="resource-section">
           <div className="resource-section__title">
             <FiInfo aria-hidden="true" />
-            <h3>Abilities</h3>
+            <h3>{UI_TEXT.resource.abilities}</h3>
             <span>{abilities.length}</span>
           </div>
           {abilities.length > 0 ? (
@@ -41,7 +42,7 @@ export const PokemonDetails = ({ moves = [], abilities = [], onResourceSelect })
               resources={abilities}
               selectedKey={selectedKey}
             />
-          ) : <p className="resource-section__empty">No abilities available.</p>}
+          ) : <p className="resource-section__empty">{UI_TEXT.resource.noAbilities}</p>}
         </div>
       </div>
 

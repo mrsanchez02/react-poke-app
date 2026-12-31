@@ -1,5 +1,6 @@
 import { FiLoader } from 'react-icons/fi';
 import { TypeBadge } from './TypeBadge';
+import { UI_TEXT } from '../../constants/ui';
 
 const getEnglishEntry = (entries = [], field) =>
   entries.find(entry => entry.language?.name === 'en')?.[field] || '';
@@ -8,7 +9,7 @@ export const ResourceDetail = ({ category, detail, loading, error }) => {
   if (loading) {
     return (
       <div className="resource-detail__status">
-        <FiLoader aria-hidden="true" className="spin" /> Loading details…
+        <FiLoader aria-hidden="true" className="spin" /> {UI_TEXT.resource.detailsLoading}
       </div>
     );
   }
@@ -16,7 +17,7 @@ export const ResourceDetail = ({ category, detail, loading, error }) => {
   if (error) {
     return (
       <div className="resource-detail__status resource-detail__status--error">
-        Unable to load these details.
+        {UI_TEXT.resource.detailsError}
       </div>
     );
   }
@@ -47,7 +48,7 @@ export const ResourceDetail = ({ category, detail, loading, error }) => {
     <div className="resource-detail">
       <div className="resource-detail__heading">
         <h4>{detail.name.replaceAll('-', ' ')}</h4>
-        <span className="resource-detail__label">Ability</span>
+          <span className="resource-detail__label">{UI_TEXT.resource.ability}</span>
       </div>
       {getEnglishEntry(detail.effect_entries, 'short_effect') && (
         <p>{getEnglishEntry(detail.effect_entries, 'short_effect')}</p>
